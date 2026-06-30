@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Listar contatos | Agenda Web{% endblock %}
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+  <div>
+    <h1 class="h3 fw-bold text-primary mb-1">Contatos</h1>
+    <p class="text-muted mb-0">Lista de contatos armazenados no banco SQLite.</p>
+  </div>
+  <a href="{{ url_for('new_contact') }}" class="btn btn-primary">Novo contato</a>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4">
+  <div class="card-body">
+    <form class="row g-2 mb-3" method="get">
+      <div class="col-md-10">
+        <input class="form-control" type="search" name="q" value="{{ search }}" placeholder="Buscar por nome, e-mail ou telefone">
+      </div>
+      <div class="col-md-2 d-grid">
+        <button class="btn btn-outline-primary" type="submit">Buscar</button>
+      </div>
+    </form>
+
+    {% if contacts %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle" id="contactsTable">
+        <thead class="table-light">
+          <tr><th>Nome</th><th>E-mail</th><th>Telefone</th><th>Observações</th><th>Criado em</th></tr>
+        </thead>
+        <tbody>
+          {% for contact in contacts %}
+          <tr>
+            <td class="fw-semibold">{{ contact.name }}</td>
+            <td>{{ contact.email or '-' }}</td>
+            <td>{{ contact.phone or '-' }}</td>
+            <td>{{ contact.notes or '-' }}</td>
+            <td>{{ contact.created_at }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+      <h2 class="h5">Nenhum contato encontrado</h2>
+      <p class="text-muted">Cadastre um novo contato para iniciar sua agenda.</p>
+      <a href="{{ url_for('new_contact') }}" class="btn btn-primary">Cadastrar contato</a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

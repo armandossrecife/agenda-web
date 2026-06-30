@@ -1,0 +1,30 @@
+:root {
+  --agenda-bg: #f5f7fb;
+  --agenda-primary: #0d6efd;
+}
+body {
+  background: var(--agenda-bg);
+}
+.min-vh-60 {
+  min-height: 60vh;
+}
+.hero-card {
+  background: linear-gradient(135deg, #eef5ff, #ffffff);
+  border: 1px solid #e5edf8;
+}
+.dashboard-card {
+  background: linear-gradient(135deg, #0d6efd, #4dabf7);
+  color: white;
+}
+.dashboard-card .text-muted {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+.card {
+  overflow: hidden;
+}
+.table td, .table th {
+  vertical-align: middle;
+}
+.navbar-brand {
+  letter-spacing: 0.2px;
+}
